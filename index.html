@@ -338,8 +338,8 @@ body {
 			rows[item[0]] = { sw: sw, knob: knob, note: note };
 		})(ITEMS[i]);
 		var maker = document.createElement('div');
-		maker.textContent = 'A game by On The Averages';
-		maker.style.cssText = 'padding:10px 0;font-size:13px;opacity:0.75;border-top:1px solid rgba(176,141,74,0.25);';
+		maker.innerHTML = 'A game by <a href="https://ontheaverages.com/" target="_blank" rel="noopener" style="color:inherit;display:inline-block;padding:8px 0;">On The Averages</a>';
+		maker.style.cssText = 'padding:4px 0;font-size:13px;opacity:0.75;border-top:1px solid rgba(176,141,74,0.25);';
 		panel.appendChild(maker);
 		function open(yes) {
 			panel.style.display = yes ? 'block' : 'none';
