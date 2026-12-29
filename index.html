@@ -115,9 +115,10 @@ body {
    page's script up. The bar follows Godot's own loading bar, and the text says
    so if the browser cannot run the game.
 
-   Test mode ("#test" or "?test" on the link) shows the playtest drawer. */
+   This file makes two heads (see sync_head.py). A line marked "test build
+   only" is left out of the public build, and one marked "public build only"
+   is left out of the private test build. */
 (function () {
-	window.__llTest = /[?&]test\b/.test(location.search) || location.hash === '#test';
 	var up = false, ready = false, hung = 0;
 	var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var CARD_MS = still ? 1200 : 2400;   /* long enough to read the studio's name */
@@ -197,8 +198,8 @@ body {
 	var KEY = 'little-library-settings';
 	var S = { sound: true, music: false, haptics: true, tilt: true, touch: true };
 	try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var k in S) if (typeof saved[k] === 'boolean') S[k] = saved[k]; } catch (err) {}
-	/* Touch can only be switched off in test mode; it must never stay off for a player. */
-	if (!window.__llTest) S.touch = true;
+	/* Touch must never stay off for a player. Only the test build can switch it off. */
+	S.touch = true;
 	window.__llSettings = S;
 	function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {} }
 
@@ -268,9 +269,9 @@ body {
 		['music', 'Music', 'A quiet music box'],
 		['haptics', 'Haptics', canBuzz ? 'A buzz when things land' : 'This browser cannot buzz the phone (iPhone browsers cannot)'],
 		['tilt', 'Tilt and shake', ''],
-		['touch', 'Touch', 'Tap, swipe and flick things']
+		null
 	].filter(function (item) {
-		return (item[0] !== 'touch' || window.__llTest) && (item[0] !== 'haptics' || canBuzz || window.__llTest);
+		return item && (item[0] !== 'haptics' || canBuzz);
 	});
 	function paint() {
 		for (var i = 0; i < ITEMS.length; i++) {
@@ -409,7 +410,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1908048,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1920272,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
