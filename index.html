@@ -218,8 +218,15 @@ body {
 		if (a && a.x != null) jolt = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
 		else if (last) { var dx = g.x - last.x, dy = g.y - last.y, dz = g.z - last.z; jolt = Math.sqrt(dx * dx + dy * dy + dz * dz); }
 		last = { x: g.x, y: g.y, z: g.z };
-		var m = window.__llMotion || { gx: 0, gy: 0, jolt: 0 };
-		m.gx = g.x; m.gy = g.y;
+		var m = window.__llMotion || { lean: 0, jolt: 0 };
+		/* How far the right-hand side of the screen is below the left, in degrees.
+		   Measured against the whole of gravity, so it means the same upright, in
+		   the lap or lying down. iPhones give every axis the other way round. */
+		var s = iphone ? 1 : -1, x = g.x * s, y = g.y * s, z = (g.z || 0) * s;
+		var turn = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+		var r = turn * Math.PI / 180, side = x * Math.cos(r) - y * Math.sin(r);
+		var all = Math.sqrt(x * x + y * y + z * z);
+		if (all > 1) m.lean = Math.asin(Math.max(-1, Math.min(1, side / all))) * 180 / Math.PI;
 		m.jolt = Math.max(jolt, m.jolt * 0.85);
 		window.__llMotion = m;
 		if (window.__llMotionState !== 'on') { window.__llMotionState = 'on'; paint(); }
@@ -410,7 +417,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1920256,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1957792,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
